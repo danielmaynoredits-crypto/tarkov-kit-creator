@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tarkov Kit Creator is an RNG-based Escape from Tarkov loadout generator.">
+  <title>Tarkov Kit Creator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" data-icon="crosshair" aria-hidden="true"></div>
+        <div>
+          <h1>Tarkov Kit Creator</h1>
+          <p>RNG loadouts for raids, debts, bad ideas, and sudden confidence.</p>
+        </div>
+      </div>
+
+      <div class="status-row" aria-label="Generator status">
+        <div class="status-chip">
+          <span data-icon="signal" aria-hidden="true"></span>
+          <span>Access <strong id="access-status">Trader Lv. 1-2</strong></span>
+        </div>
+        <div class="status-chip">
+          <span data-icon="dice" aria-hidden="true"></span>
+          <span>Roll <strong id="roll-count">001</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="controls" aria-label="Kit generator controls">
+        <section class="panel">
+          <h2 class="panel-title">
+            <span>Kit Class</span>
+            <span data-icon="target" aria-hidden="true"></span>
+          </h2>
+          <div class="kit-buttons" id="kit-buttons"></div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">
+            <span>Access Pool</span>
+            <span data-icon="market" aria-hidden="true"></span>
+          </h2>
+          <label class="toggle" for="flea-toggle">
+            <input id="flea-toggle" type="checkbox">
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span>
+              <strong>Flea Market Unlocked</strong>
+              <small id="access-copy">Trader-only pools active</small>
+            </span>
+          </label>
+        </section>
+
+        <section class="panel mini-grid" aria-label="Run summary">
+          <div class="mini-stat">
+            <strong id="risk-label">Budget</strong>
+            <span>Risk Band</span>
+          </div>
+          <div class="mini-stat">
+            <strong id="mobility-label">Light</strong>
+            <span>Mobility</span>
+          </div>
+        </section>
+      </aside>
+
+      <section class="results" aria-live="polite">
+        <article class="hero-card" id="hero-card">
+          <div class="hero-main">
+            <span class="eyebrow">
+              <span data-icon="inventory" aria-hidden="true"></span>
+              Generated Loadout
+            </span>
+            <h2 id="kit-title">Average Kit</h2>
+            <div class="meta-row" id="meta-row"></div>
+            <div class="action-row">
+              <button class="action-button" type="button" id="reroll-button">
+                <span data-icon="dice" aria-hidden="true"></span>
+                Reroll
+              </button>
+              <button class="action-button" type="button" id="copy-button">
+                <span data-icon="clipboard" aria-hidden="true"></span>
+                Copy Kit
+              </button>
+            </div>
+          </div>
+
+          <div class="cost-box">
+            <span>Rouble Cost</span>
+            <strong id="cost-value">0 roubles</strong>
+            <small id="cost-note">Estimated trader price</small>
+          </div>
+        </article>
+
+        <article class="map-card">
+          <div class="slot-icon" data-icon="map" aria-hidden="true"></div>
+          <div>
+            <p class="section-label">Map Recommendation</p>
+            <h2 id="map-name">Customs</h2>
+            <p id="map-reason">Balanced lanes, extracts, and loot density for this kit.</p>
+          </div>
+        </article>
+
+        <div class="section-title">
+          <h2>Kit Breakdown</h2>
+          <span data-icon="inventory" aria-hidden="true"></span>
+        </div>
+
+        <div class="breakdown" id="breakdown" aria-label="Generated kit breakdown"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
